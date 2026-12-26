@@ -1,0 +1,50 @@
+// Linking a project that stays in its own folder.
+Date.now=RN;const Z=n=>new Promise(r=>setTimeout(r,n)),w=WS('Desk');await scan(w);
+const setBase=v=>{localStorage.orbitAppBasePath=v};setBase('');
+const open=()=>{editor();document.querySelector('[data-how="link"]').click()};
+const type=v=>{$('linkPath').value=v;$('linkPath').oninput()};
+const save=async()=>{$('source').value='Claude';$('labels').value='app';$('form').requestSubmit();await Z(400);return $('modal').open?$('err').textContent:''};
+editor();ok('normal project hides the path',$('linkBox').hidden&&!$('linkPath').required);
+open();ok('link mode asks for a path',!$('linkBox').hidden&&$('linkPath').required&&$('zone').value==='Projects');
+type('"D:\\work\\my-app\\"');ok('name comes from the folder',$('nm').value==='my-app',$('nm').value);
+$('nm').value='My App';type('D:\\work\\other');ok('typed name is kept',$('nm').value==='My App');
+for(const bad of ['my-app','..\\x','D:','D:\\a|b']){type(bad);ok('refused: '+bad,!!(await save())&&items.length===1)}
+type('"D:\\work\\my-app\\"');ok('saved',await save()===''&&items.length===2,$('err')?.textContent);
+const x=items.find(v=>v.p.link),d=w.c.get('Projects').c.get('My App');
+ok('quotes and last slash removed',x.p.link==='D:\\work\\my-app',x.p.link);
+ok('only Orbit records are created',[...d.c.keys()].sort().join()==='.orbit-history.json,PROJECT.md,project.json',[...d.c.keys()].join());
+await scan(w);const y=items.find(v=>v.p.link);ok('survives a reload',y?.p.link==='D:\\work\\my-app');
+open();type('d:/WORK/my-app/');$('nm').value='Again';ok('same folder twice is refused',!!(await save())&&items.length===2);$('modal').close();
+setBase('C:\\Desk');open();type('C:\\Desk\\Projects\\P001');$('nm').value='Inside';ok('folder already in Orbit is refused',!!(await save())&&items.length===2);$('modal').close();
+for(const lang of [true,false]){
+ en=lang;const L=lang?'en ':'zh ',flat=s=>s.replace(/\s+/g,' ');
+ setBase('');let s=await packOf(y,'dev');
+ ok(L+'no base: code path given',s.includes('D:\\work\\my-app'));
+ ok(L+'no base: AI is told to reply, not to write a file',!s.includes(DROP)&&/one code block|一个代码块/.test(s));
+ ok(L+'no base: no unreachable Orbit path',!s.includes('Projects/My App'));
+ ok(L+'no base: question asks for a reply',!dropPrompt(y,{id:'r1',q:'Q',context:true,answers:[]}).includes(DROPS));
+ ok(L+'no base: usage file is not mentioned',!s.includes('ai-quota'));
+ setBase('C:\\Desk');s=await packOf(y,'dev');
+ ok(L+'base: usage file has its full path',s.includes('C:\\Desk\\Shared\\ai-quota.json'));
+ ok(L+'base: report goes to the Orbit folder',s.includes('C:\\Desk\\Projects\\My App\\'+DROP));
+ ok(L+'base: both places named',s.includes('D:\\work\\my-app')&&/Orbit record folder|Orbit 记录文件夹/.test(s));
+ for(const k of ['web','review']){const t=await packOf(y,k);ok(L+k+': says files are missing, keeps the path private',!t.includes('D:\\work')&&/another folder|另一个文件夹/.test(t))}
+ const n=await packOf(items.find(v=>!v.p.link),'dev');ok(L+'normal project unchanged',!/record folder|记录文件夹/.test(n)&&n.includes(DROP));
+}
+for(const lang of [true,false]){en=lang;const h=quotaHtml();ok((lang?'en':'zh')+' limits: no waiting for tools the user does not have',!/等待本机|Waiting for/.test(h)&&/Orbit cannot look up|Orbit 自己查不到/.test(h)&&/quotaHow" open/.test(h)&&/Codex.*Claude Code.*Antigravity/.test(h))}
+quotaFile={Claude:{at:new Date().toISOString(),via:'tool',windows:[{name:'5h',used:40,resetsAt:new Date(RN()+36e5).toISOString()}]}};ok('limits: how-to folds away once there is a reading',/60%/.test(quotaHtml())&&!/quotaHow" open/.test(quotaHtml()));quotaFile={};
+{const h=quotaHtml();ok('limits: says how often the helper runs, no dead link',/--watch/.test(h)&&/--revoke/.test(h)&&(REPO?h.includes('href="'+REPO+'/blob/main/tools/usage.py"'):!/href=/.test(h)))}
+// File written by tools/usage.py.
+const at=m=>new Date(RN()-m*6e4).toISOString(),put=(n,v)=>w.c.get('Shared').put(n,typeof v==='string'?v:JSON.stringify(v)),L1=o=>({format:'quota-1',by:'orbit-usage',ai:o}),W=(u,m,via)=>({at:at(m),via,windows:[{name:'Weekly',used:u}]});
+if(!w.c.get('Shared'))w.c.set('Shared',new MD('Shared'));
+put('ai-quota.json',{format:'quota-1',ai:{codex:W(10,60,'tool'),Claude:W(10,1,'tool')}});put('ai-quota-local.json',L1({Codex:W(55,5,'codex'),Claude:W(90,30,'usage'),Antigravity:W(20,5,'agy'),Bad:{at:'x'}}));await loadQuotaFile();
+ok('helper file: newest reading wins',leftOf(quotaOf('Codex'))===45&&leftOf(quotaOf('Claude'))===90&&leftOf(quotaOf('Antigravity'))===80&&!quotaFile.Bad);
+en=true;ok('window names follow the language',/Weekly/.test(quotaHtml())&&!/每周/.test(quotaHtml()));en=false;ok('window names follow the language zh',/每周/.test(quotaHtml()));
+put('ai-quota-local.json','{broken');await loadQuotaFile();ok('damaged helper file: others still work',leftOf(quotaOf('Claude'))===90&&/额度工具/.test(quotaNote));
+w.c.get('Shared').c.delete('ai-quota.json');w.c.get('Shared').c.delete('ai-quota-local.json');await loadQuotaFile();
+en=false;draw();ok('card shows the link',$('grid').textContent.includes('🔗 链接'));
+await detail(y);ok('details show the path',document.querySelector('.linkRow code')?.textContent==='D:\\work\\my-app');$('modal').close();
+await take(y,'Codex','');await scan(w);const z=items.find(v=>v.p.link);ok('baton works and keeps the link',relayOf(z.p).holder==='Codex'&&z.p.link==='D:\\work\\my-app');
+editor(z);ok('path can be edited later',!$('linkBox').hidden&&$('linkPath').value==='D:\\work\\my-app');$('linkPath').value='E:\\moved';ok('edit saves',await save()===''&&z.p.link==='E:\\moved',z.p.link);
+z.p.link='<img src=x onerror="window.PWN=1">';draw();await detail(z);await Z(200);ok('odd path is shown as text',!window.PWN&&!document.querySelector('.linkRow img'));$('modal').close();
+localStorage.removeItem('orbitAppBasePath');say(out.join('\n'));

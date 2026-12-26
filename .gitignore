@@ -1,0 +1,8 @@
+# Orbit writes these into a workspace. They are personal and should not be committed.
+.orbit-workspace.json
+.orbit-history.json
+orbit-handoff.json
+orbit-answers.json
+orbit-answers/
+ai-quota*.json
+__pycache__/
