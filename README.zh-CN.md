@@ -6,7 +6,9 @@
 
 您让 Claude 开了头，额度用完换 ChatGPT 接着做，再找 Gemini 提意见。Orbit 帮您记住现在由谁负责、哪些事真的验证过、哪些事还等您决定。它只有一个 HTML 文件，不需要服务器、账号或安装。
 
-![Orbit](docs/screenshot-zh.png)
+**[在线打开试用](https://pjyjackson-netizen.github.io/orbit/)**。打开时是示例工作区，连接文件夹之前不会碰您电脑上的任何文件。
+
+![Orbit 总览：接力台、交接包、接力记录、全部项目、全部动态和深色外观](docs/overview-zh.jpg)
 
 > **0.8.0，预览版。** Orbit 会读写您选择的文件夹。请先用空文件夹试用，并保留自己的备份。
 

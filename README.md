@@ -6,7 +6,9 @@ A local project board for one person working with several AI assistants.
 
 You ask Claude to start something, hit a usage limit, move to ChatGPT, then bring in Gemini for a second opinion. Orbit keeps track of who has the work, what was really checked, and what still needs your decision. It is one HTML file. There is no server, account or installation.
 
-![Orbit](docs/screenshot-en.png)
+**[Try it in your browser](https://pjyjackson-netizen.github.io/orbit/)**. It opens with a demo workspace, so nothing on your computer is touched until you connect a folder.
+
+![Overview of Orbit: relay desk, handoff pack, relay record, all projects, activity and dark theme](docs/overview-en.jpg)
 
 > **Version 0.8.0, a preview release.** Orbit reads and writes files in the folder you choose. Try it with an empty folder first, and keep your own backups.
 
