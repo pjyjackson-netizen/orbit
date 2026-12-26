@@ -60,9 +60,9 @@ Linked projects have no Time Travel snapshots. Git covers that better.
 - **Handoff packs.** Copy the goal, guardrails, open questions and recent changes in one click. There are versions for coding agents, web chats and independent reviewers.
 - **Closing reports.** The AI ends with a small JSON report. You check it before anything is written back. "Verified" and "not verified" stay separate. Skip it for small jobs, and use it before you switch AI, start a new chat or take a break.
 - **Your decisions.** Questions for you collect in one place. Finished work waits for you to accept it or send it back.
-- **Side by side.** Put one question to several AIs, compare the answers without names, then decide.
 - **Time Travel.** Optional text snapshots in a second local folder, with comparison and single-file restore.
 - **Light, dark and dressed up.** Wallpapers, a character called Marigold, or a plain background.
+- **Compare (optional).** For research, writing or a hard decision, put one question to several AIs, compare the answers without names, then decide. You do not need it for everyday handoffs.
 
 ## Good to know
 
