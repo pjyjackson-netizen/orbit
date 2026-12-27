@@ -40,6 +40,16 @@ for(const l of [true,false]){en=l;const h=quotaHtml();ok((l?'en':'zh')+' limits:
  en=true;ok('limits: old reading, English',/<strong>Last 68%/.test(card())&&/next use Codex/.test(card()));
  quotaFile=C(200,-190,-20);ok('limits: unknown once every window has reset',/<strong>Unknown/.test(card()));
  quotaFile=C(1,3,140);ok('limits: fresh reading unchanged',/<strong>68% left/.test(card())&&!/next use Codex/.test(card()));quotaFile={};en=false}
+{const H=36e5,now=new Date(2026,11,30,12).getTime(),wk=(used,left)=>({name:'Weekly',used,resetsAt:now+left*H}),five=(used,left)=>({name:'5 小时',used,resetsAt:now+left*H});en=false;
+ ok('pace: weekly names the day',paceText(wk(60,96),now,now)==='按平均速度，大约周五会用完，撑不到重置');
+ ok('pace: five hours names the time',/今天 13:20 会用完/.test(paceText(five(60,3),now,now)));
+ ok('pace: quiet when it lasts',!paceText(wk(40,96),now,now)&&!paceText(five(38,3),now,now)&&!paceText(wk(43.5,96),now,now));
+ ok('pace: quiet early in a window',!paceText(wk(30,150),now,now)&&!paceText(five(50,4.5),now,now));
+ ok('pace: quiet without enough data',!paceText({name:'Monthly',used:90,resetsAt:now+H},now,now)&&!paceText({name:'Weekly',used:90,resetsAt:0},now,now)&&!paceText(wk(0,96),now,now)&&!paceText(wk(100,96),now,now)&&!paceText(wk(90,200),now,now));
+ ok('pace: counts from the reading, not from now',/可能已经用完/.test(paceText(five(80,2),now-H,now)));
+ en=true;ok('pace: English',/around Friday, before the reset/.test(paceText(wk(60,96),now,now)));en=false;
+ const Q=h=>({Claude:{at:new Date(RN()-h*H).toISOString(),via:'usage',windows:[{name:'每周',used:70,resetsAt:new Date(RN()+96*H).toISOString()}]}});
+ quotaFile=Q(0);ok('pace: shown on the card',/class="pace"/.test(quotaHtml()));quotaFile=Q(7);ok('pace: not shown for old readings',!/class="pace"/.test(quotaHtml()));quotaFile={}}
 // File written by tools/usage.py.
 const at=m=>new Date(RN()-m*6e4).toISOString(),put=(n,v)=>w.c.get('Shared').put(n,typeof v==='string'?v:JSON.stringify(v)),L1=o=>({format:'quota-1',by:'orbit-usage',ai:o}),W=(u,m,via)=>({at:at(m),via,windows:[{name:'Weekly',used:u}]});
 if(!w.c.get('Shared'))w.c.set('Shared',new MD('Shared'));
