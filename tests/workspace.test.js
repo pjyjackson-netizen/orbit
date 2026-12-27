@@ -35,6 +35,18 @@ const oldSnap=async(b,x,time,text,extra={})=>{const L='Orbit/TimeTravel/Projects
  const det=[...pe.querySelectorAll('#ttRows details')].find(v=>v.textContent.includes('PROJECT.md'));det.open=true;det.ontoggle();await new Promise(r=>setTimeout(r,500));confirm=()=>true;const btn=det.querySelector('button');ok('old: restore offered',!!btn);await btn.onclick();
  ok('old: restore works',x.d.c.get('PROJECT.md').t==='old 5');const top=await ttManifest(x,o.dir,(await ttList(o.dir)).find(n=>1)),all=await Promise.all((await ttList(o.dir)).map(n=>ttManifest(x,o.dir,n)));ok('safety copy in new folder',all.some(m=>m.reason==='before-restore'));
  clock+=1000;x.d.put('PROJECT.md','newest');ok('file compare reaches old',(await fileComparison(x,{path:'PROJECT.md',name:'PROJECT.md'})).includes('newest'));
+ // changed-file list opens a comparison from before the batch began
+ {const W=()=>new Promise(r=>setTimeout(r,250)),E=(at,...lines)=>({at,kind:'scan',lines});clock+=1000;x.d.put('PROJECT.md','base');await ttSave(x,o.dir,'scan');clock+=1000;const t1=clock;x.d.put('PROJECT.md','step one');clock+=1000;await ttSave(x,o.dir,'scan');clock+=1000;const t2=clock;x.d.put('PROJECT.md','step two');x.d.put('fresh.md','hello');clock+=1000;await ttSave(x,o.dir,'scan');
+ const log0=x.log,st=x.p.status;x.p.status='Active';x.log={events:[E(t2,'~ PROJECT.md','+ fresh.md','~ releases/a.html','− gone.md'),E(t1,'~ PROJECT.md')],files:{'PROJECT.md':'1-1','fresh.md':'1-1','releases/a.html':'1-1'}};
+ const d=driftOf(x),box=document.createElement('div');document.body.append(box);box.innerHTML=changeList(d,x);bindCompare(box,x);const row=p=>box.querySelector('[data-cmp="'+p+'"]'),open=async p=>{const r=row(p);r.open=false;await W();r.open=true;await W();return r.textContent};
+ ok('change list: Diff offered while Active',d.first.get('PROJECT.md')===t1&&!!row('PROJECT.md')&&!row('releases/a.html')&&!row('gone.md'));
+ const s=await open('PROJECT.md');ok('change list: compares with the state before the batch',/base/.test(s)&&/step two/.test(s)&&!/step one/.test(s),s);
+ const n=await open('fresh.md');ok('change list: new file explained',/新文件|New file/.test(n),n);
+ const g=await dirStore('readonly',v=>v.get(globalTTKey)),q=g.base.queryPermission,rq=g.base.requestPermission;let yes=false;g.base.queryPermission=async()=>yes?'granted':'prompt';g.base.requestPermission=async()=>{yes=true;return 'granted'};
+ box.innerHTML=changeList(d,x);bindCompare(box,x);await open('PROJECT.md');const k=row('PROJECT.md').querySelector('button');ok('change list: lapsed permission offers reconnect',!!k);if(k){k.click();await W();ok('change list: reconnect shows the comparison',/step two/.test(row('PROJECT.md').textContent),row('PROJECT.md').textContent)}
+ g.base.queryPermission=q;g.base.requestPermission=rq;
+ const r0=root,i0=items,p0=window.showDirectoryPicker;root=w;items=[x];await dirStore('readwrite',v=>v.delete(globalTTKey));window.showDirectoryPicker=async()=>g.base;box.innerHTML=changeList(d,x);bindCompare(box,x);const u=await open('PROJECT.md'),c=row('PROJECT.md').querySelector('button');ok('change list: says snapshots are not connected',/没有连接快照|No snapshot folder/.test(u)&&!!c,u);
+ if(c){c.click();await W();await W();ok('change list: connecting picks up old snapshots',/base/.test(row('PROJECT.md').textContent)&&/step two/.test(row('PROJECT.md').textContent),row('PROJECT.md').textContent)}root=r0;items=i0;window.showDirectoryPicker=p0;x.log=log0;x.p.status=st;box.remove()}
  ok('OLD FOLDER BYTE-IDENTICAL',dump(L)===L0&&L.removed.length===0);
  await fails('save into old refused without id',()=>ttSave({...x,wsid:undefined},L,'scan'),/只读/);
 }

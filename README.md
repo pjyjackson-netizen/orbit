@@ -10,7 +10,7 @@ You ask Claude to start something, hit a usage limit, move to ChatGPT, then brin
 
 ![Overview of Orbit: relay desk, handoff pack, relay record, all projects, activity and dark theme](docs/overview-en.jpg)
 
-> **Version 0.8.2, a preview release.** Orbit reads and writes files in the folder you choose. Try it with an empty folder first, and keep your own backups.
+> **Version 0.11.1, a preview release.** Orbit reads and writes files in the folder you choose. Try it with an empty folder first, and keep your own backups.
 
 ## Who it is for
 
@@ -57,7 +57,7 @@ Linked projects have no Time Travel snapshots. Git covers that better.
 ## What it does
 
 - **Passing the baton.** See who holds each project. Drag a card to hand it over.
-- **Handoff packs.** Copy the goal, guardrails, open questions and recent changes in one click. There are versions for coding agents, web chats and independent reviewers. If the previous AI was cut off before it reported, tick the box and the pack tells the next one to check the half-finished work first.
+- **Handoff packs.** Copy the goal, guardrails, open questions and recent changes in one click. There are versions for coding agents, web chats and independent reviewers. If the previous AI was cut off before it reported, tick the box and the pack tells the next one to check the half-finished work first. **New chat in Claude Code** and **New chat in Codex** start a new conversation in the right folder with a short prompt filled in. Nothing is sent until you press Enter. For Codex CLI and Antigravity CLI, Orbit copies a terminal command that starts a new conversation. The full pack is saved as `.orbit-pack.md` in the project record folder. The pack also asks Claude Code and Codex to save the ID of their conversation, so you can later **go back to the earlier conversation** with its context intact and hand it only what changed. You can also pin one conversation per AI, by its ID (Codex, Claude Code, Antigravity CLI) or by its web address (ChatGPT, Gemini, Claude), and new ones will not replace it.
 - **Closing reports.** The AI ends with a small JSON report. You check it before anything is written back. "Verified" and "not verified" stay separate. Skip it for small jobs, and use it before you switch AI, start a new chat or take a break.
 - **Your decisions.** Questions for you collect in one place. Finished work waits for you to accept it or send it back.
 - **Time Travel.** Optional text snapshots in a second local folder, with comparison and single-file restore.
