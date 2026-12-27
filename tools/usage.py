@@ -145,14 +145,14 @@ def claude_windows(reply, now):
         if not m or float(m[1]) > 100:
             continue
         item = {'name': name, 'used': float(m[1])}
-        r = re.search(r'resets ([A-Z][a-z]{2}) (\d{1,2}), (\d{1,2})(?::(\d{2}))?\s*([ap]m) \(([^)]+)\)', m[2])
+        r = re.search(r'resets ([A-Z][a-z]{2}) (\d{1,2}),(?: (?P<year>\d{4}),)? (?P<hour>\d{1,2})(?::(?P<minute>\d{2}))?\s*(?P<half>[ap]m) \((?P<zone>[^)]+)\)', m[2])
         if r and r[1] in months:
-            zone = clock_zone(r[6])
+            zone = clock_zone(r['zone'])
             today = datetime.fromtimestamp(now, zone) if zone else datetime.fromtimestamp(now)
-            year = today.year + (today.month == 12 and r[1] == 'Jan')
+            year = int(r['year'] or today.year + (today.month == 12 and r[1] == 'Jan'))  # the year is shown when it differs
             try:
-                end = datetime(year, months.index(r[1]) + 1, int(r[2]), int(r[3]) % 12 + 12 * (r[5] == 'pm'),
-                               int(r[4] or 0), tzinfo=zone).timestamp()
+                end = datetime(year, months.index(r[1]) + 1, int(r[2]), int(r['hour']) % 12 + 12 * (r['half'] == 'pm'),
+                               int(r['minute'] or 0), tzinfo=zone).timestamp()
                 if 0 < end - now <= days * 86400:
                     item['resetsAt'] = iso(end)
             except ValueError:

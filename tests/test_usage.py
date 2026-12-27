@@ -90,6 +90,8 @@ class Usage(unittest.TestCase):
     def test_claude_reply(self):
         w = usage.claude_windows(claude('Current session: 21% used · resets Dec 26, 9pm (Etc/GMT-9)\nCurrent week (all models): 23.5% used · resets Jan 1, 8:30am (UTC)'), NOW)
         self.assertEqual(w, [{'name': '5 hours', 'used': 21.0, 'resetsAt': '2026-12-26T12:00:00Z'}, {'name': 'Weekly', 'used': 23.5, 'resetsAt': '2027-01-01T08:30:00Z'}])
+        w = usage.claude_windows(claude('Current week (all models): 0% used · day 1 of 7 · resets Jan 1, 2027, 8am (Etc/GMT-9)'), NOW)
+        self.assertEqual(w, [{'name': 'Weekly', 'used': 0.0, 'resetsAt': '2026-12-31T23:00:00Z'}])
         self.assertEqual(usage.claude_windows(claude('Current session: 0% used'), NOW), [{'name': '5 hours', 'used': 0.0}])
         self.assertNotIn('resetsAt', usage.claude_windows(claude('Current session: 3% used · resets Feb 31, 9pm (UTC)'), NOW)[0])
         for bad in (claude('Current session: 21% used', num_turns=1), claude('Current session: 21% used', total_cost_usd=.01), claude('You are using an API key'), claude('Current session: 900% used')):
