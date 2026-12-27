@@ -74,12 +74,12 @@ Firefox、Safari 和手机可以看示例，但没有 Orbit 需要的文件访�
 
 ## 自动读取额度（可选）
 
-使用 Orbit 只需要 `index.html`。如果想让额度自动更新，可以运行 `tools` 里的小工具，只需要 Python 3.9 以上。
+使用 Orbit 只需要 `index.html`。如果想让额度自动更新，可以运行一个小工具，只需要 Python 3.9 以上。它不会自动运行：先[下载 usage.py](https://pjyjackson-netizen.github.io/orbit/tools/usage.py)，在它所在的文件夹里打开终端，再输入第一条命令。Mac 上用 `python3`。
 
 ```
-python tools/usage.py --lang zh            # 先征求同意，然后更新一次
-python tools/usage.py --lang zh --watch    # 每 5 分钟更新，关掉窗口就停
-python tools/usage.py --lang zh --revoke   # 撤回同意，并删除已写下的额度
+python usage.py --lang zh            # 先征求同意，然后更新一次
+python usage.py --lang zh --watch    # 每 5 分钟更新，关掉窗口就停
+python usage.py --lang zh --revoke   # 撤回同意，并删除已写下的额度
 ```
 
 它**只支持三个产品**的套餐额度，会逐个询问，默认是不同意。

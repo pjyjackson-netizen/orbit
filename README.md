@@ -94,12 +94,12 @@ Linked projects have no Time Travel snapshots. Git covers that better.
 
 ## Automatic usage limits (optional)
 
-You only need `index.html` to use Orbit. If you want limits to update by themselves, run the helper in `tools`. It needs Python 3.9 or later and nothing else.
+You only need `index.html` to use Orbit. If you want limits to update by themselves, run a small helper. It needs Python 3.9 or later and nothing else. It does not start by itself: [download usage.py](https://pjyjackson-netizen.github.io/orbit/tools/usage.py), open a terminal in the folder you saved it in, and type the first command. On a Mac, use `python3`.
 
 ```
-python tools/usage.py            # asks for permission, then updates once
-python tools/usage.py --watch    # keeps updating every 5 minutes until you close it
-python tools/usage.py --revoke   # withdraws permission and deletes the readings
+python usage.py            # asks for permission, then updates once
+python usage.py --watch    # keeps updating every 5 minutes until you close it
+python usage.py --revoke   # withdraws permission and deletes the readings
 ```
 
 It covers the plan limits of **three products only**, and asks about each one separately. The default answer is no.
