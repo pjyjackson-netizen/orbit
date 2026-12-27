@@ -10,4 +10,15 @@ const J1=f=>JSON.parse(f.c.get('project.json').t),MDt=f=>f.c.get('PROJECT.md').t
  await pass(x,'');r=J1(f).relay;ok('clear: nobody holds',r.holder===''&&r.to==='');await pass(x,'Gemini');ok('pass: waiting for Gemini',J1(f).relay.to==='Gemini');
  deskOn=true;draw();const lane=n=>[...document.querySelectorAll('#desk [data-lane]')].find(l=>l.dataset.lane===n);const card=[...document.querySelectorAll('#desk [draggable=true]')][0];ok('desk: draggable card, lanes incl. nobody',!!card&&!!lane('Claude')&&!!lane(''));
  const dt=new DataTransfer();card.dispatchEvent(new DragEvent('dragstart',{bubbles:true,dataTransfer:dt}));lane('Claude').dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:dt}));await new Promise(r=>setTimeout(r,800));ok('desk: drag changes holder on disk',J1(f).relay.holder==='Claude');}
+{const{x,f}=await go('Active'),before=f.c.get('project.json').t,W=()=>new Promise(r=>setTimeout(r,300)),pk=()=>$('packText').textContent,H='上一位中途断了';en=false;
+ const a=await packOf(x,'dev'),b=await packOf(x,'dev',true),c=await packOf(x,'web',true);
+ ok('cut off: off by default, only adds a section',!a.includes(H)&&b.includes('## '+H)&&b.length>a.length&&b.indexOf(H)<b.indexOf('当前状态')&&b.indexOf(H)>b.indexOf('红线'));
+ ok('cut off: web pack asks for files',c.includes('先向用户要最近变动的文件')&&!b.includes('先向用户要'));
+ ok('cut off: never in a blind review',await packOf(x,'review')===await packOf(x,'review',true));
+ await detail(x,'pack');ok('cut off: box starts empty',!$('broke').checked&&!pk().includes(H));
+ $('broke').click();await W();ok('cut off: ticking updates the pack',pk().includes(H)&&!$('copyPack').disabled);
+ document.querySelector('[data-kind=web]').click();await W();ok('cut off: kept when switching kind',$('broke').checked&&pk().includes(H));
+ document.querySelector('[data-kind=review]').click();await W();ok('cut off: no box in blind review',!$('broke')&&!pk().includes(H));
+ document.querySelector('[data-kind=dev]').click();await W();$('broke').click();$('broke').click();$('broke').click();await W();ok('cut off: quick clicks end in the right state',!$('broke').checked&&!pk().includes(H));
+ ok('cut off: nothing written to the project',f.c.get('project.json').t===before);$('modal').close()}
 say(out.join('\n'));

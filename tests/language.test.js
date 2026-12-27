@@ -4,7 +4,7 @@ const zh=/[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]/;Date.now=RN;root=null;
 for(const lang of [true,false]){
  en=lang;sample();draw();const L=lang?'en':'zh',x=items[0],R={id:'r1',q:'Q?',context:true,answers:[{by:'Codex',text:'a',at:new Date().toISOString(),file:'r1-abc.md',sealed:true,label:'A'}]};
  x.md='# DRAM Lab';const report=reportBlock({by:'Codex',done:['a'],verified:['b'],unverified:['c'],pitfalls:['d'],questions:['e'],next:'f',to:'Claude',sig:'s'});
- const texts={dev:await packOf(x,'dev'),review:await packOf(x,'review'),web:await packOf(x,'web'),closeout:closeout(x),question:duelPrompt(x,R),sealed:dropPrompt(x,R),judge:judgePrompt(x,R),report,demo:JSON.stringify([items.map(v=>v.p),tools,items[2].inbox])};
+ const texts={dev:await packOf(x,'dev'),review:await packOf(x,'review'),web:await packOf(x,'web'),devCut:await packOf(x,'dev',true),webCut:await packOf(x,'web',true),closeout:closeout(x),question:duelPrompt(x,R),sealed:dropPrompt(x,R),judge:judgePrompt(x,R),report,demo:JSON.stringify([items.map(v=>v.p),tools,items[2].inbox])};
  for(const k in texts){const hit=texts[k].match(/.{0,12}[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef].{0,12}/);if(lang)ok('en '+k,!hit,hit?.[0]);else ok('zh '+k,zh.test(texts[k]))}
  ok(L+' sealed prompt overrides read-only rule',!/Answer only\. Do not change files\.|只回答，不改文件/.test(texts.sealed));
  const m=texts.closeout.match(/```json\n([\s\S]*)\n```/);ok(L+' closing sample is valid JSON',JSON.parse(m[1]).orbit==='handoff-1');
