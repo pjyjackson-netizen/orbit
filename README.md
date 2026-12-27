@@ -10,7 +10,7 @@ You ask Claude to start something, hit a usage limit, move to ChatGPT, then brin
 
 ![Overview of Orbit: relay desk, handoff pack, relay record, all projects, activity and dark theme](docs/overview-en.jpg)
 
-> **Version 0.12.2, a preview release.** Orbit reads and writes files in the folder you choose. Try it with an empty folder first, and keep your own backups.
+> **Version 0.12.3, a preview release.** Orbit reads and writes files in the folder you choose. Try it with an empty folder first, and keep your own backups.
 
 ## Who it is for
 
