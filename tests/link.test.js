@@ -35,6 +35,11 @@ for(const lang of [true,false]){en=lang;const h=quotaHtml();ok((lang?'en':'zh')+
 quotaFile={Claude:{at:new Date().toISOString(),via:'tool',windows:[{name:'5h',used:40,resetsAt:new Date(RN()+36e5).toISOString()}]}};ok('limits: how-to folds away once there is a reading',/60%/.test(quotaHtml())&&!/quotaHow" open/.test(quotaHtml()));quotaFile={};
 {const h=quotaHtml();ok('limits: says how often the helper runs, no dead link',/--watch/.test(h)&&/--revoke/.test(h)&&(REPO?h.includes('href="'+REPO+'/blob/main/tools/usage.py"'):!/href=/.test(h)))}
 for(const l of [true,false]){en=l;const h=quotaHtml();ok((l?'en':'zh')+' limits: download link and the command to type',(!REPO||/href="https:\/\/[\w-]+\.github\.io\/[\w.-]+\/tools\/usage\.py"/.test(h))&&h.includes('python usage.py --lang '+(l?'en':'zh'))&&/cannot run programs|不能替您运行/.test(h))}
+{const C=(h,a,b)=>({Codex:{at:new Date(RN()-h*36e5).toISOString(),via:'codex',windows:[{name:'5 hours',used:2,resetsAt:new Date(RN()+a*36e5).toISOString()},{name:'Weekly',used:32,resetsAt:new Date(RN()+b*36e5).toISOString()}]}}),card=()=>quotaHtml().split('<section').find(v=>/data-limit="Codex"/.test(v));
+ en=false;quotaFile=C(7,-2,140);ok('limits: old reading shows the last figure',/<strong>上次剩 68%/.test(card())&&/用一次 Codex 后会更新/.test(card())&&!/>未知</.test(card()));ok('limits: old reading still raises no alert',leftOf(quotaOf('Codex'))===null);
+ en=true;ok('limits: old reading, English',/<strong>Last 68%/.test(card())&&/next use Codex/.test(card()));
+ quotaFile=C(200,-190,-20);ok('limits: unknown once every window has reset',/<strong>Unknown/.test(card()));
+ quotaFile=C(1,3,140);ok('limits: fresh reading unchanged',/<strong>68% left/.test(card())&&!/next use Codex/.test(card()));quotaFile={};en=false}
 // File written by tools/usage.py.
 const at=m=>new Date(RN()-m*6e4).toISOString(),put=(n,v)=>w.c.get('Shared').put(n,typeof v==='string'?v:JSON.stringify(v)),L1=o=>({format:'quota-1',by:'orbit-usage',ai:o}),W=(u,m,via)=>({at:at(m),via,windows:[{name:'Weekly',used:u}]});
 if(!w.c.get('Shared'))w.c.set('Shared',new MD('Shared'));
