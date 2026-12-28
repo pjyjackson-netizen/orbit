@@ -8,9 +8,9 @@ You ask Claude to start something, hit a usage limit, move to ChatGPT, then brin
 
 **[Try it in your browser](https://pjyjackson-netizen.github.io/orbit/)**. It opens with a demo workspace, so nothing on your computer is touched until you connect a folder.
 
-![Overview of Orbit: relay desk, handoff pack, relay record, all projects, activity and dark theme](docs/overview-en.jpg)
+![Overview of Orbit: relay desk, handoff pack, relay record, all projects, results and dark theme](docs/overview-en.jpg)
 
-> **Version 0.14.0, a preview release.** Orbit reads and writes files in the folder you choose. Try it with an empty folder first, and keep your own backups.
+> **Version 0.14.1, a preview release.** Orbit reads and writes files in the folder you choose. Try it with an empty folder first, and keep your own backups.
 
 ## Who it is for
 
