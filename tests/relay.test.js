@@ -109,4 +109,16 @@ const J1=f=>JSON.parse(f.c.get('project.json').t),MDt=f=>f.c.get('PROJECT.md').t
  await applyReport(x,rep({},4),opt);ok('report: nobody is made holder by a report',J(f).holder==='');
  await take(x,'Claude');await applyReport(x,rep({status:'Completed'},5),opt);ok('report: completing the project clears the baton',J(f).holder==='');
  const y=await go('Active');y.f.put('orbit-handoff.json',JSON.stringify({orbit:'handoff-1',by:'Claude',done:['新版本'],status:'Review'}));await scan(root);const z=items.find(v=>v.dir===y.x.dir);await detail(z,'back');await W();if(!$('batonNote'))ok('report: note skipped '+$('pane').textContent.slice(0,80),false);else ok('report: page says who holds it next',/Claude 继续持棒/.test($('batonNote').textContent),$('batonNote').textContent)}
+/* 主页提示没登记的文件夹 */
+{const W=()=>new Promise(r=>setTimeout(r,300)),w=WS('NewWS');en=false;deskOn=feed=false;w.put('Projects/八国争霸/00_PROLOGUE.md','序').put('Archive/旧/a.txt','1').put('Shared/库/a.txt','1').put('Projects/.git/a','1');await scan(w);
+ ok('new: home names the folder',!$('newBar').hidden&&/发现 1 个.*八国争霸/.test($('newBar').textContent)&&!/旧|库/.test($('newBar').textContent));
+ deskOn=true;draw();ok('new: quiet on the relay desk',$('newBar').hidden);deskOn=false;draw();
+ $('newGo').click();await W();ok('new: opens the form with the name',$('nm').value==='八国争霸'&&$('zone').value==='Projects'&&/登记项目/.test($('form').textContent));
+ $('source').value='Gemini';$('labels').value='历史';const d=w.c.get('Projects').c.get('八国争霸');$('form').requestSubmit();await W();await W();
+ ok('new: saved in place, file kept, reminder gone',JSON.parse(d.c.get('project.json').t).name==='八国争霸'&&d.c.get('00_PROLOGUE.md').t==='序'&&$('newBar').hidden&&items.some(x=>x.dir==='八国争霸'));
+ w.put('Projects/甲/a.txt','1').put('General/<b>乙/a.txt','1');await scan(w,true);ok('new: found by the regular check, name escaped',/发现 2 个/.test($('newBar').textContent)&&/<b>乙/.test($('newBar').textContent));
+ $('newGo').click();await W();ok('new: several folders give a list',document.querySelectorAll('[data-reg]').length>=2);$('modal').close();
+ $('newSkip').click();await scan(w,true);ok('new: can be silenced, still in the queue',$('newBar').hidden&&!$('queue').hidden&&freshDirs().length===0);
+ w.put('Projects/丙/a.txt','1');await scan(w,true);ok('new: a later folder is still announced',/发现 1 个.*丙/.test($('newBar').textContent));localStorage.removeItem(skipKey());
+ root=null;sample();draw();ok('new: never in the demo',$('newBar').hidden)}
 say(out.join('\n'));
