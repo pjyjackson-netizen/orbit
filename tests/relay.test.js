@@ -121,4 +121,28 @@ const J1=f=>JSON.parse(f.c.get('project.json').t),MDt=f=>f.c.get('PROJECT.md').t
  $('newSkip').click();await scan(w,true);ok('new: can be silenced, still in the queue',$('newBar').hidden&&!$('queue').hidden&&freshDirs().length===0);
  w.put('Projects/丙/a.txt','1');await scan(w,true);ok('new: a later folder is still announced',/发现 1 个.*丙/.test($('newBar').textContent));localStorage.removeItem(skipKey());
  root=null;sample();draw();ok('new: never in the demo',$('newBar').hidden)}
+/* 分工：两位同时做 */
+{const W=()=>new Promise(r=>setTimeout(r,350)),rep=(by,o={})=>JSON.stringify({orbit:'handoff-1',project:'P001',by,done:[by+' 做完一段'],verified:[],unverified:[],pitfalls:[],questions:[],next:by+' 的下一步',status:'Active',to:'',...o});
+ en=false;const{w,x,f}=await go('Active'),plain=await packOf(x,'dev');ok('team: without it nothing changes',!/分工/.test(plain)&&plain.includes('orbit-handoff.json')&&!teamOf(x).length);
+ editor(x);$('roleAdd').click();let R=[...$('roles').children];ok('team: first click adds two rows',R.length===2);const set=(d,...v)=>d.querySelectorAll('[data-r]').forEach((i,n)=>i.value=v[n]);
+ set(R[0],'Gemini','脚本构思','00_PROLOGUE.md');$('form').requestSubmit();await W();ok('team: one person is refused',/两位以上/.test($('err').textContent)&&!J1(f).roles);
+ set(R[1],'gemini','x','');$('form').requestSubmit();await W();ok('team: duplicates are refused',/重复/.test($('err').textContent));
+ set(R[1],'','成品','');$('form').requestSubmit();await W();ok('team: a row needs a name',/没填/.test($('err').textContent));
+ set(R[1],'Antigravity','成品','assets, output');$('form').requestSubmit();await W();await W();const y=items[0];ok('team: saved with other fields kept',J1(f).roles?.length===2&&J1(f).keep.z===1&&J1(f).contributors.includes('Antigravity')&&J1(f).relay.holder==='Claude');
+ const a=await packOf(y,'dev',false,'Antigravity'),b=await packOf(y,'web',false,'Gemini'),c=await packOf(y,'dev');
+ ok('team: pack names the reader and the owners',/你是 \*\*Antigravity\*\*/.test(a)&&/成品/.test(a)&&/00_PROLOGUE\.md/.test(a)&&/只读/.test(a)&&/你是 \*\*Gemini\*\*/.test(b));
+ ok('team: own report file and name',a.includes('orbit-handoff-Antigravity.json')&&!a.includes('orbit-handoff-Gemini.json')&&a.includes('"by": "Antigravity"'));
+ ok('team: unknown reader gets the whole list',/先认清自己/.test(c)&&c.includes('orbit-handoff-Antigravity.json')&&c.includes('orbit-handoff-Gemini.json'));ok('team: blind review leaves it out',!/分工/.test(await packOf(y,'review')));
+ y.log=y.log||{events:[],files:{}};f.put('orbit-handoff-Gemini.json',rep('Gemini',{status:'Review',to:'Codex'}));f.put('orbit-handoff-Antigravity.json',rep('Antigravity'));f.put('orbit-handoff-schema.json','{}');await checkDrop(y);
+ ok('team: both reports arrive, unrelated file ignored',y.mails.length===2&&!y.inbox.bad&&/另有 1 份/.test(moreMail(y)));
+ const first=y.inbox.by;await detail(y,'back');await W();const st=$('useStatus');ok('team: whole-project status is not ticked by itself',first==='Gemini'?!st.checked:true);$('apply').click();await W();await W();
+ ok('team: the other report is next',y.inbox&&y.inbox.by!==first&&y.mails.length===1);await detail(y,'back');await W();if(!$('useStatus').disabled)ok('team: status not ticked',!$('useStatus').checked);$('apply').click();await W();await W();
+ const g=J1(f);ok('team: next steps kept apart, baton and status alone',g.roles[0].next==='Gemini 的下一步'&&g.roles[1].next==='Antigravity 的下一步'&&g.relay.holder==='Claude'&&g.relay.to===''&&g.status==='Active'&&!y.inbox&&g.relay.trail.length===2);
+ ok('team: pack carries own next step',/你的下一步：Gemini 的下一步/.test(await packOf(y,'dev',false,'Gemini')));
+ await detail(y,'relay');ok('team: relay tab shows both, no baton buttons',/脚本构思/.test($('teamBox').textContent)&&!$('who').offsetParent);
+ await detail(y,'pack',{way:'new',ai:'antigravity'});await W();ok('team: pack page picks the reader',document.querySelector('[data-mate].on')?.dataset.mate==='Antigravity');document.querySelector('[data-mate=Gemini]').click();await W();ok('team: reader can be changed',/你是 \*\*Gemini/.test($('packText').textContent));$('modal').close();
+ deskOn=true;draw();const L=n=>[...document.querySelectorAll('#desk [data-lane]')].find(l=>l.dataset.lane===n);ok('team: shown under both, not draggable',!!L('Gemini').querySelector('.baton')&&!!L('Antigravity').querySelector('.baton')&&!L('Claude').querySelector('.baton')&&!L('Gemini').querySelector('[draggable]'));deskOn=false;
+ quotaFile={Gemini:{at:new Date().toISOString(),via:'tool',windows:[{name:'5h',used:95}]},Codex:{at:new Date().toISOString(),via:'tool',windows:[{name:'5h',used:10}]}};draw();ok('team: low limit of either one alerts',quotaAlert(y)?.who==='Gemini');const pj=f.c.get('project.json').t;await goSwap(y);ok('team: alert opens the editor, changes nothing',$('roles')?.children.length===2&&f.c.get('project.json').t===pj);quotaFile={};
+ $('roles').querySelectorAll('button').forEach(b=>b.click());$('form').requestSubmit();await W();await W();ok('team: removing it restores the baton',!('roles' in J1(f))&&!teamOf(items[0]).length&&J1(f).relay.holder==='Claude');
+ en=true;const q=items[0];q.p={...q.p,name:'Demo',description:'d',next:'n',tags:['x'],status:'Active',relay:{},roles:[{who:'Gemini',part:'script'},{who:'Codex',part:'build'}]};ok('team: English text is all English',!/[\u4e00-\u9fff]/.test(mateSec(q,'Codex')+mateSec(q,'')+closeout(q,'Codex')+closeout(q)));en=false;$('modal').close();draw()}
 say(out.join('\n'));
