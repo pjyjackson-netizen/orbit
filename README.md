@@ -10,7 +10,7 @@ You ask Claude to start something, hit a usage limit, move to ChatGPT, then brin
 
 ![Overview of Orbit: relay desk, handoff pack, relay record, all projects, results and dark theme](docs/overview-en.jpg)
 
-> **Version 0.14.1, a preview release.** Orbit reads and writes files in the folder you choose. Try it with an empty folder first, and keep your own backups.
+> **Version 0.14.2, a preview release.** Orbit reads and writes files in the folder you choose. Try it with an empty folder first, and keep your own backups.
 
 ## Who it is for
 
@@ -58,6 +58,7 @@ Linked projects have no Time Travel snapshots. Git covers that better.
 
 - **Passing the baton.** See who holds each project. Drag a card to hand it over.
 - **Handoff packs.** Copy the goal, guardrails, open questions and recent changes in one click. There are versions for coding agents, web chats and independent reviewers. If the previous AI was cut off before it reported, tick the box and the pack tells the next one to check the half-finished work first. **New chat in Claude Code** and **New chat in Codex** start a new conversation in the right folder with a short prompt filled in. Nothing is sent until you press Enter. For Codex CLI and Antigravity CLI, Orbit copies a terminal command that starts a new conversation. The full pack is saved as `.orbit-pack.md` in the project record folder. The pack also asks Claude Code and Codex to save the ID of their conversation, so you can later **go back to the earlier conversation** with its context intact and hand it only what changed. You can also pin one conversation per AI, by its ID (Codex, Claude Code, Antigravity CLI) or by its web address (ChatGPT, Gemini, Claude), and new ones will not replace it.
+- **Compressed code context (optional)**: inside a new-chat handoff pack, expand **Attach compressed code context** to include selected code files alongside the pack. Pick **Skip**, **Outline** or **Full** per file (or use **Smart pick**), with a live token budget meter. Large base64 blobs are stripped automatically, license and lock files are skipped by default in Smart pick, and suspected secrets are blocked.
 - **Division of work (optional)**: when several AIs work on one project at the same time, write down who does what and which files they own. Each writes its own report, so nothing is overwritten.
 - **Results**: open a project to see the images, videos and web pages it produced, and pin the ones that matter. The AI lists its results in the closing report, so you can look at them before you apply it.
 - **A nudge before the limit runs out**: on the Relay desk, set a number such as 15% left and choose who should take over. When it is reached, Orbit tells you and gets the handoff ready for the next AI. You make the final click. It needs a limit reading from the last six hours, and the Orbit page must be open.
