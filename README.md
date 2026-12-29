@@ -1,142 +1,110 @@
 # Orbit
 
-**English** · [简体中文](README.zh-CN.md)
+**简体中文** · [English](README.en.md)
 
-A local project board for one person working with several AI assistants.
+给同时用好几个 AI 的人准备的本地项目看板。
 
-You ask Claude to start something, hit a usage limit, move to ChatGPT, then bring in Gemini for a second opinion. Orbit keeps track of who has the work, what was really checked, and what still needs your decision. It is one HTML file. There is no server, account or installation.
+您让 Claude 开了头，额度用完换 ChatGPT 接着做，再找 Gemini 提意见。Orbit 帮您记住现在由谁负责、哪些事真的验证过、哪些事还等您决定。它只有一个 HTML 文件，不需要服务器、账号或安装。
 
-**[Try it in your browser](https://pjyjackson-netizen.github.io/orbit/)**. It opens with a demo workspace, so nothing on your computer is touched until you connect a folder.
+**[在线打开试用](https://pjyjackson-netizen.github.io/orbit/)**。打开时是示例工作区，连接文件夹之前不会碰您电脑上的任何文件。
 
-![Overview of Orbit: relay desk, handoff pack, relay record, all projects, results and dark theme](docs/overview-en.jpg)
+![Orbit 总览：接力台、交接包、接力记录、全部项目、成果和深色外观](docs/overview-zh.jpg)
 
-> **Version 0.14.2, a preview release.** Orbit reads and writes files in the folder you choose. Try it with an empty folder first, and keep your own backups.
+> **0.14.2，预览版。** Orbit 会读写您选择的文件夹。请先用空文件夹试用，并保留自己的备份。
 
-## Who it is for
+## 适合谁
 
-**One person, several AI assistants, a handful to a few dozen projects.** Orbit is for people whose work moves between Claude, ChatGPT, Gemini, Codex and others, and who keep losing track of who did what.
+**一个人、几个 AI、几个到几十个项目。** 如果您的工作常在 Claude、ChatGPT、Gemini、Codex 之间换手，又总记不清谁做到了哪一步，Orbit 就是为您做的。
 
-| Your situation | Fit |
+| 您的情况 | 是否适合 |
 |---|---|
-| Side projects, scripts, research, writing and study with AI | Good. Keep them in the Orbit workspace. |
-| A long-running project that already uses Git | Good, next to Git. [Link it](#already-have-a-project) and leave it where it is. |
-| A team sharing one board | Not a fit. There are no accounts, live sync or locks. Use GitHub Issues or Projects. |
-| Automatic multi-agent runs | Not a fit. Orbit does not start or control agents. |
+| 用 AI 做小工具、脚本、研究、写作、学习 | 适合，直接放在 Orbit 工作区里 |
+| 已经用 Git 长期维护的项目 | 适合，和 Git 搭配用。[链接过来](#已经有项目了)即可，不用搬 |
+| 多人团队共用一块看板 | 不适合。没有账号、实时同步和锁定，请用 GitHub Issues 或 Projects |
+| 让多个 AI 自动运行 | 不适合。Orbit 不会启动或控制 AI |
 
-**Orbit does not replace Git.** Git records how the code changed. Orbit records who has the work, what was checked, what is still open and what you decided.
+**Orbit 不能代替 Git。** Git 记录代码怎么变，Orbit 记录现在谁负责、什么验证过、什么还没做完、您决定了什么。
 
-### How far it goes
+### 能管多大
 
-| | Limit |
+| | 上限 |
 |---|---|
-| Linked projects | Any size, as long as you only track status and handoffs |
-| File changes, for any project | File changes are tracked for up to 1,500 files and folders, five subfolder levels deep. Beyond that it still works, but change tracking is partial. |
-| Number of projects | No fixed limit. Checking 100 small projects (3,000 files in total) took about 2.5 seconds in a test using browser storage. Real folders may differ. |
-| History | Last 100 detected changes and 40 baton events per project |
-| `PROJECT.md` | Up to 1 MB |
+| 链接的项目 | 只管状态和交接时，大小不限 |
+| 文件改动（所有项目） | 最多跟踪 1500 个文件和文件夹、5 层子目录。超出后仍能用，但文件变化只能看到一部分 |
+| 项目数量 | 没有固定上限。用浏览器存储测试时，检查 100 个小项目（共 3000 个文件）约需 2.5 秒，真实文件夹可能不同 |
+| 历史 | 每个项目保留最近 100 次变化和 40 条接力记录 |
+| `PROJECT.md` | 不超过 1 MB |
 
-## Try it
+## 试一试
 
-1. Download [`index.html`](index.html) and open it in **Edge or Chrome on a computer**.
-2. Take the one-minute tour, or skip it and look around the built-in demo. Nothing is saved.
-3. Select **Connect folder** and choose an empty folder. Orbit creates `General`, `Projects`, `Shared` and `Archive` inside it. If the folder already has files, Orbit offers to use an `Orbit` subfolder and leaves your files alone.
-4. Create a project, open it, and copy a handoff pack into any AI chat.
+1. 下载 [`index.html`](index.html)，用**电脑上的 Edge 或 Chrome** 打开。
+2. 跟着一分钟引导走一遍，或者跳过，自己看看自带的示例，不会保存任何内容。
+3. 点「连接本地文件夹」，选一个空文件夹。Orbit 会在里面建好 `General`、`Projects`、`Shared`、`Archive`。如果文件夹里已有内容，可以选择新建一个 `Orbit` 子文件夹，原有文件不会动。
+4. 新建项目，打开它，把交接包复制给任意一个 AI。
 
-Firefox, Safari and phones can show the demo but cannot connect a folder, because they lack the file access Orbit needs.
+Firefox、Safari 和手机可以看示例，但没有 Orbit 需要的文件访问功能，不能连接文件夹。
 
-## Already have a project?
+## 已经有项目了？
 
-Link it. Orbit then keeps track of who is working on it, how far it got, what must not change and what needs your decision. When you switch AI, copy a handoff pack and the next one knows which folder to open and what to do.
+链接过来就行。Orbit 会记住谁在做、做到哪、哪些不能改、哪些事等您决定。换 AI 时复制一份交接包，它就知道去哪个文件夹、接着做什么。
 
-You do not need to move anything. Select **New project**, then **Link existing project**, and paste its path. Orbit keeps a small record of its own with the status, guardrails and handoffs, and never changes your folder. Handoff packs tell the AI where the code is and where the report goes.
+不用搬动任何文件。点「新建项目」里的「链接已有项目」，粘贴它的路径就行。Orbit 只在自己这边存一份小记录，放状态、红线和交接内容，不会修改您的文件夹。交接包会告诉 AI 代码在哪里、汇报放在哪里。
 
-To see which files changed, open the project and select **Show file changes**. Orbit asks the browser for **read-only** access and lists added, changed and removed files from then on. It records names, times and sizes. Once allowed, handoff packs also include file names. After you reopen the page, the browser may ask again.
+想看哪些文件改了，打开项目点「显示文件改动」。Orbit 会向浏览器申请**只读**权限，之后列出新增、修改和删除的文件，只记录名称、时间和大小。允许后，交接包里也会带上文件名。重开页面后，浏览器可能要您再允许一次。
 
-Linked projects have no Time Travel snapshots. Git covers that better.
+链接的项目没有 Time Travel 快照，这部分交给 Git 更合适。
 
-## What it does
+## 能做什么
 
-- **Passing the baton.** See who holds each project. Drag a card to hand it over.
-- **Handoff packs.** Copy the goal, guardrails, open questions and recent changes in one click. There are versions for coding agents, web chats and independent reviewers. If the previous AI was cut off before it reported, tick the box and the pack tells the next one to check the half-finished work first. **New chat in Claude Code** and **New chat in Codex** start a new conversation in the right folder with a short prompt filled in. Nothing is sent until you press Enter. For Codex CLI and Antigravity CLI, Orbit copies a terminal command that starts a new conversation. The full pack is saved as `.orbit-pack.md` in the project record folder. The pack also asks Claude Code and Codex to save the ID of their conversation, so you can later **go back to the earlier conversation** with its context intact and hand it only what changed. You can also pin one conversation per AI, by its ID (Codex, Claude Code, Antigravity CLI) or by its web address (ChatGPT, Gemini, Claude), and new ones will not replace it.
-- **Compressed code context (optional)**: inside a new-chat handoff pack, expand **Attach compressed code context** to include selected code files alongside the pack. Pick **Skip**, **Outline** or **Full** per file (or use **Smart pick**), with a live token budget meter. Large base64 blobs are stripped automatically, license and lock files are skipped by default in Smart pick, and suspected secrets are blocked.
-- **Division of work (optional)**: when several AIs work on one project at the same time, write down who does what and which files they own. Each writes its own report, so nothing is overwritten.
-- **Results**: open a project to see the images, videos and web pages it produced, and pin the ones that matter. The AI lists its results in the closing report, so you can look at them before you apply it.
-- **A nudge before the limit runs out**: on the Relay desk, set a number such as 15% left and choose who should take over. When it is reached, Orbit tells you and gets the handoff ready for the next AI. You make the final click. It needs a limit reading from the last six hours, and the Orbit page must be open.
-- **Closing reports.** The AI ends with a small JSON report. You check it before anything is written back. "Verified" and "not verified" stay separate. Skip it for small jobs, and use it before you switch AI, start a new chat or take a break.
-- **Your decisions.** Questions for you collect in one place. Finished work waits for you to accept it or send it back.
-- **Time Travel.** Optional text snapshots in a second local folder, with comparison and single-file restore.
-- **Light, dark and dressed up.** Wallpapers, a character called Marigold, or a plain background.
-- **Compare (optional).** For research, writing or a hard decision, put one question to several AIs, compare the answers without names, then decide. You do not need it for everyday handoffs.
+- **接力棒**：看清每个项目在谁手上，拖动卡片就能换人。
+- **交接包**：一键复制目标、红线、待办和最近改动，分别适合本地编程助手、网页版 AI 和独立评审。上一个 AI 没来得及汇报就断了，勾选一下，交接包会提醒下一位先核对做到一半的内容。点「在 Claude Code 开新对话」或「在 Codex 开新对话」，会在对应文件夹里新开一个对话并填好一句提示，您按回车才会发送。Codex 命令行和 Antigravity 命令行则是复制一条终端命令，运行后新开对话。完整交接包存为项目记录文件夹里的 `.orbit-pack.md`。交接包还会请 Claude Code 和 Codex 登记自己的对话编号，之后可以**回到原对话**，之前聊过的内容还在，再告诉它这段时间的变化就行。也可以给每家 AI 各固定一个对话，Codex、Claude Code、Antigravity 命令行填编号，ChatGPT、Gemini、Claude 网页版填网址，以后新开的不会替换它。
+- **附带代码上下文（深度压缩，可选）**：在「交接包 → 开新对话」里展开即可按文件选择「跳过 / 骨架 / 全文」，或点「智能推荐」一键压缩，并实时查看 Token 预算。自动剥离大体积 Base64，自动跳过协议与锁文件，疑似含密钥的文件会被自动拦截。
+- **分工（可选）**：几位 AI 同时做一个项目时，写明谁负责什么、改哪些文件。各写各的汇报，互不覆盖。
+- **成果**：打开项目就能看到最近做出来的图片、视频和网页，也可以固定重要的。AI 收工时写明交了哪些成果，回填前您能先看实物。
+- **额度快用完时提醒换人**：在接力台设一个数值，例如剩余 15%，还可以选优先交给谁。到了这个数，Orbit 会提醒您，并准备好交给下一位 AI 的内容，由您点一下交出去。需要有六小时内的额度数据，Orbit 页面也要开着。
+- **收工汇报**：AI 收工时交一小段 JSON，您核对后才会写回。「已验证」和「未验证」始终分开。小事可以省掉，要换 AI、新开对话或隔几天再做时建议用。
+- **等您拍板**：需要您决定的事集中在一处，做完的项目等您验收或退回。
+- **Time Travel**：可选的文本快照，存在另一个本地文件夹，可以比较和恢复单个文件。
+- **外观**：浅色、深色、壁纸，还有一位叫金盏的角色，也可以换成纯色背景。
+- **同题对答（可选）**：研究、写作或需要谨慎决定时，把同一个问题问几个 AI，隐去名字比较后再拍板。日常换手用不到。
 
-## Good to know
+## 使用前请知道
 
-- **Orbit does not run AI models.** You copy text to them, or a local agent reads and writes the files.
-- **The baton is a reminder, not a lock.** Nothing stops two tools from editing the same file.
-- **Snapshots are plain text and are not a full backup.** They skip media, binaries, very large files and some sensitive names. Files that look like they contain keys are skipped too, but no filter catches everything.
-- **Privacy.** The page's security policy blocks network connections, so the page itself sends nothing. The optional usage helper is a separate program, described below. A handoff pack goes wherever you paste it, so read it first. If your folder is synced, your sync service sees those files.
-- **Usage limits start as "Unknown".** Orbit cannot measure or look them up. Select **Record manually** on the Relay desk, let a local AI that can see its own limits write them when it finishes, or use the [optional helper](#automatic-usage-limits-optional). Readings go stale after six hours. Everything else works without them.
+- **Orbit 不运行 AI。** 要由您复制内容给它们，或由本地 AI 读写文件。
+- **接力棒只是提醒，不会锁住文件。** 两个工具仍可能同时改同一个文件。分工也只是约定。
+- **快照是明文，也不是完整备份。** 媒体、二进制、过大的文件和部分敏感名称不会收录。疑似含密钥的文件也会跳过，但过滤不可能识别所有情况。
+- **隐私**：页面的安全策略禁止联网，网页本身不会发送任何内容。可选的额度工具是另一个程序，见下文。交接包会到您粘贴的地方去，请先看一遍。文件夹如果在同步，同步服务也能看到这些文件。
+- **AI 额度一开始是「未知」。** Orbit 不能计算或查询额度。可以在「接力台」点「手动记录」，也可以让能查到自己额度的本地 AI 收工时写入，或使用[可选的额度工具](#自动读取额度可选)。数据六小时后算过期。不填也不影响其他功能。文件格式见 [英文说明](README.en.md#good-to-know)。
 
-<details><summary>Format of <code>Shared/ai-quota.json</code></summary>
+## 自动读取额度（可选）
 
-```json
-{
-  "format": "quota-1",
-  "ai": {
-    "Claude": {
-      "at": "2026-01-01T09:00:00Z",
-      "via": "tool",
-      "windows": [
-        { "name": "5 hours", "used": 40, "resetsAt": "2026-01-01T12:00:00Z" }
-      ]
-    }
-  }
-}
-```
-
-`used` is the percentage already used. Readings older than six hours are shown as stale.
-</details>
-
-## Automatic usage limits (optional)
-
-You only need `index.html` to use Orbit. If you want limits to update by themselves, run a small helper. It needs Python 3.9 or later and nothing else. It does not start by itself: [download usage.py](https://pjyjackson-netizen.github.io/orbit/tools/usage.py), open a terminal in the folder you saved it in, and type the first command. On a Mac, use `python3`.
+使用 Orbit 只需要 `index.html`。如果想让额度自动更新，可以运行一个小工具，只需要 Python 3.9 以上。它不会自动运行：先[下载 usage.py](https://pjyjackson-netizen.github.io/orbit/tools/usage.py)，在它所在的文件夹里打开终端，再输入第一条命令。Mac 上用 `python3`。
 
 ```
-python usage.py            # asks for permission, then updates once
-python usage.py --watch    # keeps updating every 5 minutes until you close it
-python usage.py --revoke   # withdraws permission and deletes the readings
+python usage.py --lang zh            # 先征求同意，然后更新一次
+python usage.py --lang zh --watch    # 每 5 分钟更新，关掉窗口就停
+python usage.py --lang zh --revoke   # 撤回同意，并删除已写下的额度
 ```
 
-It covers the plan limits of **three products only**, and asks about each one separately. The default answer is no.
+它**只支持三个产品**的套餐额度，会逐个询问，默认是不同意。
 
-| Product | What it does if you agree | Network |
+| 产品 | 同意后会做什么 | 联网 |
 |---|---|---|
-| Codex | Reads the limit figures at the end of your recent local Codex files. Those files contain your chats, but only the figures are used. | None |
-| Claude Code | Runs its built-in `/usage` | Claude Code contacts Anthropic |
-| Antigravity | Runs `agy usage` | `agy` contacts Google |
+| Codex | 读取本机近期 Codex 记录末尾的额度数字。这些记录含有对话，但工具只取额度 | 不联网 |
+| Claude Code | 运行它自带的 `/usage` | Claude Code 会连接 Anthropic |
+| Antigravity | 运行 `agy usage` | `agy` 会连接 Google |
 
-ChatGPT and Gemini on the web, and pay-as-you-go APIs, are not supported. Record those yourself where a card is shown. If a program is not on your system path, the helper lets you paste its location. Run it again with `--setup` to change your answers. The helper stores percentages and times only, in `Shared/ai-quota-local.json`. It installs no scheduled task. These products can change their output at any time, and the helper then reports that it cannot read them instead of guessing.
+网页版 ChatGPT、Gemini 和按量付费的 API 都不支持，有对应卡片的可以手动记录。程序不在系统命令路径里时，可以粘贴它的位置。想改选择，加上 `--setup` 重新运行。工具只保存百分比和时间，写在 `Shared/ai-quota-local.json`，不会安装定时任务。这些产品的输出格式随时可能变，读不懂时工具会直接说明，不会猜。
 
-## Files Orbit writes
-
-| File | Where | Purpose |
-|---|---|---|
-| `project.json`, `PROJECT.md` | each project | Status and notes. Written when you save or confirm something. |
-| `.orbit-history.json` | each project | Detected changes, up to 100 entries |
-| `orbit-answers.json` | each project | Side by side questions and answers |
-| `tools.json` | `Shared` | Your tool shelf |
-| `.orbit-workspace.json` | workspace root | A random ID that keeps snapshots of different workspaces apart. Created when you turn on Time Travel. |
-
-Snapshots go to `Orbit/TimeTravel` in the separate folder you pick. AI agents may add `orbit-handoff.json` (or `orbit-handoff-<name>.json` when work is divided) and an `orbit-answers` folder to a project.
-
-## Tests
+## 测试
 
 ```
-python tests/run.py          # the page
-python tests/test_usage.py   # the usage helper
+python tests/run.py          # 网页
+python tests/test_usage.py   # 额度工具
 ```
 
-This needs Python 3.9 or later and Edge or Chrome, with no packages to install. Tests use an in-memory workspace and a temporary browser profile. So far they have been run on Windows 11 with Edge only.
+需要 Python 3.9 以上和 Edge 或 Chrome，不用安装其他东西。测试只用内存中的工作区和临时浏览器资料。目前只在 Windows 11 的 Edge 上跑过。
 
-## License
+## 许可
 
-Code is under the [MIT License](LICENSE). The Marigold artwork is free to use for anything ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)). The font has its own license. See [NOTICE.md](NOTICE.md). Orbit is an independent project, not affiliated with Anthropic, OpenAI or Google.
+代码采用 [MIT 许可证](LICENSE)，金盏立绘可以自由使用，包括商用，不用署名（[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.zh-hans)）。字体另有许可证，见 [NOTICE.md](NOTICE.md)。Orbit 是独立项目，与 Anthropic、OpenAI、Google 没有关联。
